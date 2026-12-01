@@ -1,0 +1,11 @@
+{
+ "engines": [
+  {
+   "id": "amriato",
+   "file": "",
+   "name": "AMRIATO 0.8Q",
+   "note": "The engine this build ships with (v08q).",
+   "caps": ["pads", "padedit", "clean", "distance", "draws", "f5pages", "window", "core", "speed", "liveres", "fx", "ramsaver"]
+  }
+ ]
+}

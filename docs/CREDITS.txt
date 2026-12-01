@@ -1,0 +1,77 @@
+WHO WROTE WHAT IN AMRIATO
+=========================
+
+AMRIATO is other people's work with more on top. Most of the code in this build was written by the authors of
+the projects named here. AMRIATO is not affiliated with or endorsed by any of them, by the title's developer or
+publisher, or by AMD, NVIDIA or Microsoft.
+
+THE ENGINE (victory-foxhound-fg.exe)
+
+- foxhound (https://github.com/readmet3xt-lab/foxhound), version 0.8: the tree this build's engine is made
+  from. GPL-3.0-or-later.
+- On top of it, the AMRIATO commits: mesh shader draws on cards without mesh shaders (with the patch named
+  below), frame generation, the F5 menu, the switches for PCs with 8 GB of video memory and 16 GB of RAM.
+
+What follows is the credits section of the engine's own README (foxhound's, with the lines added for this
+build), word for word:
+
+A tree of other people's work with more on top. This repository starts from one commit; the history of the work
+before it is in the projects named here, whose authors wrote most of this code.
+
+- VIctory (https://github.com/Marvisak/VIctory) by Marvisak and its contributors: the loader, the runtime
+  services, the Direct3D 12 back end and the shader recompiler.
+- fxceless/victory-fork (https://github.com/fxceless/victory-fork) and the people whose pull requests it carries.
+- avatarmanz/VIctory-7900XTX (https://github.com/avatarmanz/VIctory-7900XTX): the submission line, write
+  guards, relay and much of the speed work this fork starts from.
+- codec-d/cool_fox (https://github.com/codec-d/cool_fox): the base this fork was taken from.
+- DexNom/VIctory (https://github.com/DexNom/VIctory): native 1440p output, the FidelityFX path on Series X,
+  ray tracing fixes.
+- Belobug/VIctory-Belobug-AMD (https://github.com/Belobug/VIctory-Belobug-AMD): the light estimate, renderer
+  ports (constants heap in place, heap records), texture upload order, the frame rate switch; ported commits name
+  their source.
+- Fixes taken as source patches, each read line by line: the BC7 rotation fix (fxceless), violet probe leftovers
+  dropped from the light estimate (Ahyildiz, after Belobug), raw buffer views kept inside their buffer
+  (lichenlang89, by way of CuteBooty/victory-8gb), dynamic descriptor slots given back only to their own heap
+  (fxceless/victory-fork#1324), statistics kept out of release builds (LucaruluDev).
+- trustno1-coder/VIctory-NVIDIA (https://github.com/trustno1-coder/VIctory-NVIDIA) and the authors of the
+  commits ported from it in v0.8, named in each commit: Yve (audio DSP convolution), qlfu, Ethan Anderson,
+  Wiktorxd-1, 0xkn0wh3r3, harrisotiropoulos-jpg, mint17, BE29ZZ (with ToolxMaster, Miquella135, adrianmjim and
+  Robotniq), Capt-Speed, henriazz10 and shawn.
+  From the same project in v08o to v08q: host lists made only when a list is recorded into (804fc9af) and the
+  sizes of the layer's own caches for PCs with little memory (158d3177, 5e6a8163), both behind VICTORY_SMALL_HOST.
+- crossducking/RAZDA4A-XEN (https://github.com/crossducking/RAZDA4A-XEN): the hooks for the title's thread
+  affinity calls (4aa59e6), kept as a switch (VICTORY_TITLE_AFFINITY, off unless set).
+- JimmyMcThiccus/ff7-rebirth-mesh-shaderless-patch (https://github.com/JimmyMcThiccus/ff7-rebirth-mesh-shaderless-patch)
+  by JamieTheAnything (GPL-3.0): the d3d12.dll that the AMRIATO build ships beside this layer for cards without
+  mesh shaders is a modified build of it. Its source ships with that build.
+- FQY55kai/ZJOU-VICTORY (https://github.com/FQY55kai/ZJOU-VICTORY), myokex/victory-amd (https://github.com/myokex/victory-amd)
+  (with Spexivus, joroyt and tightfall), Joshua Odom, Geckomacabre and cxy0072019-sketch.
+- XCL (https://github.com/ivall/xcl) (GPL-2.0-only) was read for how the same title behaves under another
+  layer; no code of it is here.
+- NVIDIA Streamline, DLSS and Reflex are NVIDIA's; they are loaded at run time from a folder you supply.
+- AMD FidelityFX SDK (FSR 3 frame interpolation and FidelityFX Optical Flow, version 1.1.4), Copyright (C) 2024
+  Advanced Micro Devices, Inc., MIT licence: the frame generation's amd mode is adapted from its shaders
+  (crates/victory-gpu/src/ownfg/amd.hlsl, where the notice is kept; the licence is
+  docs/LICENSE-AMD-FidelityFX.txt (docs/LICENSE-AMD-FidelityFX.txt)). Not AMD's library, and not endorsed by AMD.
+- Much of this fork's code was written with Claude Code (https://claude.com/claude-code).
+
+
+THE MESH SHADER PATCH (d3d12.dll, meshemu\tools\meshemu-conv.exe)
+
+- FF7:Rebirth Mesh-Shaderless patch by JamieTheAnything
+  (https://github.com/JimmyMcThiccus/ff7-rebirth-mesh-shaderless-patch), version 0.3.1, GPL-3.0, with three
+  commits on top for this layer. Its own notices are in meshemu\THIRD_PARTY_NOTICES.md and
+  meshemu\tools\meshemu-conv-licenses.txt.
+- meshemu\tools\dxcompiler.dll is Microsoft's DirectX Shader Compiler v1.8.2502, unmodified, under the
+  University of Illinois/NCSA and MIT licences (meshemu\tools\dxc-licenses).
+
+FRAME GENERATION
+
+- The "AMD based" engine is adapted from the AMD FidelityFX SDK 1.1.4 (FSR 3 frame interpolation, Optical
+  Flow), Copyright (C) 2024 Advanced Micro Devices, Inc., MIT license: docs\LICENSE-AMD-FidelityFX.txt.
+  It is not AMD's library and it is not endorsed by AMD.
+
+THE LAUNCHER (AMRIATO.exe, the launcher folder, Play-FrameGen.cmd, Upscaler-Patch.ps1)
+
+- Written for AMRIATO with Claude Code (https://claude.com/claude-code). GPL-3.0-or-later.
+- The two places Upscaler-Patch.ps1 writes in the game's exe are the ones the foxhound and DexNom forks patch.

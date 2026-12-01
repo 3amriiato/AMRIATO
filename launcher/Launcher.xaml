@@ -1,0 +1,1025 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AMRIATO" Width="1300" Height="840"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType">
+  <Window.Resources>
+    <!-- Tokens: dark plum surfaces, one sunset accent. (The accent keys keep their first names.) -->
+    <SolidColorBrush x:Key="Bg0" Color="#0C0812"/>
+    <SolidColorBrush x:Key="Bg1" Color="#110B19"/>
+    <SolidColorBrush x:Key="Rail" Color="#C20F0A17"/>
+    <SolidColorBrush x:Key="Bg2" Color="#191124"/>
+    <SolidColorBrush x:Key="Bg3" Color="#241934"/>
+    <SolidColorBrush x:Key="CardBg" Color="#B0191124"/>
+    <SolidColorBrush x:Key="Line" Color="#2B2040"/>
+    <SolidColorBrush x:Key="Line2" Color="#403159"/>
+    <SolidColorBrush x:Key="Text1" Color="#F6F1FB"/>
+    <SolidColorBrush x:Key="Text2" Color="#B3A6C6"/>
+    <SolidColorBrush x:Key="Text3" Color="#786A90"/>
+    <LinearGradientBrush x:Key="Cobalt" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#FF2E93" Offset="0"/>
+      <GradientStop Color="#FF6A4D" Offset="0.62"/>
+      <GradientStop Color="#FFA63D" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentHover" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#FF55A8" Offset="0"/>
+      <GradientStop Color="#FF8468" Offset="0.62"/>
+      <GradientStop Color="#FFBB5E" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="CobaltDeep" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#D61F78" Offset="0"/>
+      <GradientStop Color="#D9553B" Offset="0.62"/>
+      <GradientStop Color="#D98A2E" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SoftSel" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#4DFF2E93" Offset="0"/>
+      <GradientStop Color="#1FFF8A3D" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="CobaltHi" Color="#FF5FA8"/>
+    <SolidColorBrush x:Key="CobaltSoft" Color="#2BFF3D8F"/>
+    <SolidColorBrush x:Key="Good" Color="#3DD68C"/>
+    <SolidColorBrush x:Key="Warn" Color="#FFB03B"/>
+    <SolidColorBrush x:Key="Bad" Color="#F2555A"/>
+    <FontFamily x:Key="Sans">Space Grotesk, Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="Mono">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+
+    <!-- Icons: 24 x 24 outlines -->
+    <Geometry x:Key="IcoPlay">M7,4.5 L19.5,12 L7,19.5 Z</Geometry>
+    <Geometry x:Key="IcoScreen">M3,5 H21 V16 H3 Z M9,20 H15 M12,16 V20</Geometry>
+    <Geometry x:Key="IcoPad">M7,8 H17 A4.5,4.5 0 0 1 21.5,12.5 A4.5,4.5 0 0 1 17,17 H7 A4.5,4.5 0 0 1 2.5,12.5 A4.5,4.5 0 0 1 7,8 Z M7.5,10.8 V14.2 M5.8,12.5 H9.2 M15,13.8 H15.1 M17.6,11.2 H17.7</Geometry>
+    <Geometry x:Key="IcoChip">M7,7 H17 V17 H7 Z M10,10 H14 V14 H10 Z M9.5,4 V7 M14.5,4 V7 M9.5,17 V20 M14.5,17 V20 M4,9.5 H7 M4,14.5 H7 M17,9.5 H20 M17,14.5 H20</Geometry>
+    <Geometry x:Key="IcoFolder">M3,7 V18 H21 V9 H12 L10,7 Z</Geometry>
+    <Geometry x:Key="IcoSliders">M4,7 H13 M17,7 H20 M4,12 H7 M11,12 H20 M4,17 H12 M16,17 H20 M15,5 V9 M9,10 V14 M14,15 V19</Geometry>
+
+    <Style x:Key="Caption" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Text3}"/>
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Value" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="RowLabel" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Text3}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="CornerRadius" Value="13"/>
+      <Setter Property="Background" Value="{StaticResource CardBg}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="20,17"/>
+    </Style>
+    <Style x:Key="Chip" TargetType="Border">
+      <Setter Property="CornerRadius" Value="13"/>
+      <Setter Property="Background" Value="#33000000"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="11,5"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+    <Style x:Key="Badge" TargetType="Border">
+      <Setter Property="Width" Value="26"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="CornerRadius" Value="13"/>
+      <Setter Property="Background" Value="{StaticResource SoftSel}"/>
+      <Setter Property="BorderBrush" Value="#59FF5FA8"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+
+    <!-- Primary button: the sunset, a still gloss, a soft halo (the PLAY halo breathes, started from the script) -->
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid x:Name="G" RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+              <Border x:Name="Halo" CornerRadius="14" Background="{StaticResource Cobalt}" Opacity="0.32" Margin="2,6,2,-4">
+                <Border.Effect><BlurEffect Radius="16"/></Border.Effect>
+              </Border>
+              <Border x:Name="B" CornerRadius="12" Background="{StaticResource Cobalt}"/>
+              <Border x:Name="Gloss" CornerRadius="12" IsHitTestVisible="False">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#40FFFFFF" Offset="0"/>
+                    <GradientStop Color="#0CFFFFFF" Offset="0.48"/>
+                    <GradientStop Color="#00FFFFFF" Offset="0.52"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource AccentHover}"/>
+                <Setter TargetName="Halo" Property="Opacity" Value="0.55"/>
+                <Trigger.EnterActions>
+                  <BeginStoryboard><Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="G" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.03" Duration="0:0:0.12"/>
+                    <DoubleAnimation Storyboard.TargetName="G" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.03" Duration="0:0:0.12"/>
+                  </Storyboard></BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard><Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="G" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18"/>
+                    <DoubleAnimation Storyboard.TargetName="G" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18"/>
+                  </Storyboard></BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource CobaltDeep}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource Bg3}"/>
+                <Setter TargetName="Halo" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="Gloss" Property="Visibility" Value="Collapsed"/>
+                <Setter Property="Foreground" Value="{StaticResource Text3}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Quiet button -->
+    <Style x:Key="Ghost" TargetType="Button">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="9" Background="#1AFFFFFF" BorderBrush="{StaticResource Line2}" BorderThickness="1" Padding="15,0">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource Bg3}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource CobaltHi}"/>
+                <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Bg2}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Window buttons -->
+    <Style x:Key="Chrome" TargetType="Button">
+      <Setter Property="Width" Value="38"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="7" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Bg3}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Navigation item on the rail: icon (Tag) and name -->
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="nav"/>
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="Margin" Value="0,0,0,5"/>
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent">
+              <Border x:Name="Hov" CornerRadius="10" Background="#1FFFFFFF" Opacity="0"/>
+              <Border x:Name="Sel" CornerRadius="10" Opacity="0" BorderThickness="1" BorderBrush="#4DFF5FA8" Background="{StaticResource SoftSel}"/>
+              <Border x:Name="Bar" Width="3" Height="18" CornerRadius="1.5" HorizontalAlignment="Left" Background="{StaticResource Cobalt}" Opacity="0"/>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="19" Height="19" Stretch="Uniform"
+                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+                <ContentPresenter Margin="13,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hov" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hov" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="Sel" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"/>
+                  <DoubleAnimation Storyboard.TargetName="Bar" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="Sel" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                  <DoubleAnimation Storyboard.TargetName="Bar" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Segmented control: a row of RadioButtons inside a hairline frame -->
+    <Style x:Key="Seg" TargetType="RadioButton">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Margin="2" Background="Transparent">
+              <Border x:Name="H" CornerRadius="7" Background="#14FFFFFF" Opacity="0"/>
+              <Border x:Name="B" CornerRadius="7" Background="{StaticResource SoftSel}" BorderBrush="{StaticResource Cobalt}" BorderThickness="1" Opacity="0"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+                <Setter TargetName="H" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="SegFrame" TargetType="Border">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Background" Value="#99110B19"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="2"/>
+      <Setter Property="Height" Value="40"/>
+    </Style>
+
+    <!-- Mode tile: lifts on hover, glows when chosen -->
+    <Style x:Key="Tile" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Margin" Value="0,0,10,10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" CornerRadius="13" Background="{StaticResource CardBg}" BorderBrush="{StaticResource Line}" BorderThickness="1">
+              <Border.RenderTransform><TranslateTransform Y="0"/></Border.RenderTransform>
+              <Grid>
+                <Border x:Name="Glow" CornerRadius="12" Background="{StaticResource SoftSel}" Opacity="0"/>
+                <ContentPresenter Margin="16,13,16,13"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Line2}"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.14"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.2"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Cobalt}"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Glow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Glow" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Switch: the knob slides -->
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="40" Height="22" Background="Transparent">
+              <Border x:Name="Track" CornerRadius="11" Background="{StaticResource Line2}"/>
+              <Border x:Name="On" CornerRadius="11" Background="{StaticResource Cobalt}" Opacity="0"/>
+              <Ellipse x:Name="Thumb" Width="16" Height="16" Fill="#FFFFFF" HorizontalAlignment="Left" Margin="3,0,0,0">
+                <Ellipse.RenderTransform><TranslateTransform X="0"/></Ellipse.RenderTransform>
+              </Ellipse>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                  <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="18" Duration="0:0:0.15"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"/>
+                  <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.15"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Text field -->
+    <Style x:Key="Field" TargetType="TextBox">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Text1}"/>
+      <Setter Property="SelectionBrush" Value="{StaticResource Cobalt}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" CornerRadius="8" Background="{StaticResource Bg1}" BorderBrush="{StaticResource Line}" BorderThickness="1">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="8,5,8,5" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Line2}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Cobalt}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Slim scroll bar -->
+    <Style x:Key="SlimThumb" TargetType="Thumb">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border CornerRadius="3" Background="{StaticResource Line2}" Margin="2,0,2,0"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb><Thumb Style="{StaticResource SlimThumb}"/></Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ToolTip">
+      <Setter Property="FontFamily" Value="{StaticResource Sans}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToolTip">
+            <Border CornerRadius="8" Background="{StaticResource Bg3}" BorderBrush="{StaticResource Line2}" BorderThickness="1" Padding="10,7" MaxWidth="360">
+              <ContentPresenter>
+                <ContentPresenter.Resources>
+                  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+                </ContentPresenter.Resources>
+              </ContentPresenter>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- A part of the controller picture -->
+    <Style x:Key="PadPart" TargetType="Shape">
+      <Setter Property="Fill" Value="{StaticResource Bg3}"/>
+      <Setter Property="Stroke" Value="{StaticResource Line2}"/>
+      <Setter Property="StrokeThickness" Value="1.2"/>
+    </Style>
+  </Window.Resources>
+
+  <Window.Triggers>
+    <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+      <BeginStoryboard>
+        <Storyboard RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="12">
+          <PointAnimation Storyboard.TargetName="GlowA" Storyboard.TargetProperty="(Border.Background).(RadialGradientBrush.Center)" From="0.08,0.0" To="0.30,0.10" Duration="0:0:16"/>
+          <PointAnimation Storyboard.TargetName="GlowA" Storyboard.TargetProperty="(Border.Background).(RadialGradientBrush.GradientOrigin)" From="0.08,0.0" To="0.30,0.10" Duration="0:0:16"/>
+          <PointAnimation Storyboard.TargetName="GlowB" Storyboard.TargetProperty="(Border.Background).(RadialGradientBrush.Center)" From="1.0,1.08" To="0.80,0.96" Duration="0:0:16"/>
+          <PointAnimation Storyboard.TargetName="GlowB" Storyboard.TargetProperty="(Border.Background).(RadialGradientBrush.GradientOrigin)" From="1.0,1.08" To="0.80,0.96" Duration="0:0:16"/>
+        </Storyboard>
+      </BeginStoryboard>
+    </EventTrigger>
+  </Window.Triggers>
+
+  <Border x:Name="Shell" Margin="18" CornerRadius="16" Background="{StaticResource Bg0}" BorderBrush="{StaticResource Line}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+    <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="30" ShadowDepth="8" Direction="270" Opacity="0.6" Color="#000000"/>
+    </Border.Effect>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="236"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Border x:Name="GlowA" Grid.ColumnSpan="2" CornerRadius="15" IsHitTestVisible="False">
+        <Border.Background>
+          <RadialGradientBrush Center="0.08,0.0" GradientOrigin="0.08,0.0" RadiusX="0.62" RadiusY="0.95">
+            <GradientStop Color="#52FF2E93" Offset="0"/>
+            <GradientStop Color="#00FF2E93" Offset="1"/>
+          </RadialGradientBrush>
+        </Border.Background>
+      </Border>
+      <Border x:Name="GlowB" Grid.ColumnSpan="2" CornerRadius="15" IsHitTestVisible="False">
+        <Border.Background>
+          <RadialGradientBrush Center="1.0,1.08" GradientOrigin="1.0,1.08" RadiusX="0.62" RadiusY="0.80">
+            <GradientStop Color="#42FF8A3D" Offset="0"/>
+            <GradientStop Color="#00FF8A3D" Offset="1"/>
+          </RadialGradientBrush>
+        </Border.Background>
+      </Border>
+
+      <!-- ============ Rail ============ -->
+      <Border Grid.Column="0" Background="{StaticResource Rail}" CornerRadius="15,0,0,15" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <DockPanel Margin="16,22,16,18" LastChildFill="True">
+          <StackPanel DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+              <Image x:Name="LogoMark" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <Grid Margin="11,0,0,0" VerticalAlignment="Center">
+                <Image x:Name="LogoWord" Height="16" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock x:Name="LogoText" FontFamily="{StaticResource Sans}" FontSize="23" FontWeight="Bold" Foreground="{StaticResource Text1}" Text="AMRIATO" Visibility="Collapsed"/>
+              </Grid>
+            </StackPanel>
+            <TextBlock x:Name="BuildLine" Style="{StaticResource Caption}" FontSize="9.5" Margin="7,10,0,0" Text="LAUNCHER"/>
+            <Border Height="1" Background="{StaticResource Line}" Margin="4,18,4,16"/>
+            <RadioButton x:Name="NavPlay" Style="{StaticResource Nav}" Tag="{StaticResource IcoPlay}" Content="Play" IsChecked="True"/>
+            <RadioButton x:Name="NavGraphics" Style="{StaticResource Nav}" Tag="{StaticResource IcoScreen}" Content="Graphics"/>
+            <RadioButton x:Name="NavController" Style="{StaticResource Nav}" Tag="{StaticResource IcoPad}" Content="Controller"/>
+            <RadioButton x:Name="NavMemory" Style="{StaticResource Nav}" Tag="{StaticResource IcoChip}" Content="Memory"/>
+            <RadioButton x:Name="NavSetup" Style="{StaticResource Nav}" Tag="{StaticResource IcoFolder}" Content="Setup"/>
+            <RadioButton x:Name="NavAdvanced" Style="{StaticResource Nav}" Tag="{StaticResource IcoSliders}" Content="Advanced"/>
+          </StackPanel>
+
+          <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+            <Border CornerRadius="11" Background="#33000000" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="13,11">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Caption}" FontSize="9.5" Text="THIS PC"/>
+                <TextBlock x:Name="RailGpu" Style="{StaticResource Value}" FontSize="12" FontWeight="SemiBold" Margin="0,6,0,0" Text="checking"/>
+                <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                  <Ellipse x:Name="MeshDot" Width="7" Height="7" Fill="{StaticResource Text3}" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="MeshTitle" Style="{StaticResource Value}" FontSize="11" Foreground="{StaticResource Text2}" Margin="7,0,0,0" Text="Mesh shaders"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock Style="{StaticResource Caption}" FontSize="9" Margin="4,10,0,0" TextWrapping="Wrap" Text="GPL-3.0. BUILT ON VICTORY AND FOXHOUND. BRING YOUR OWN GAME."/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- ============ Main ============ -->
+      <Grid Grid.Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="70"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="90"/>
+        </Grid.RowDefinitions>
+
+        <!-- top bar (drag area) -->
+        <Border x:Name="TopBar" Grid.Row="0" Background="Transparent">
+          <Grid Margin="32,0,14,0">
+            <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,6">
+              <TextBlock x:Name="PageTitle" FontFamily="{StaticResource Sans}" FontSize="23" FontWeight="Bold" Foreground="{StaticResource Text1}" Text="Play"/>
+              <TextBlock x:Name="PageSub" Style="{StaticResource Body}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="1,2,90,0" Text=""/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,0,0">
+              <Button x:Name="BtnMin" Style="{StaticResource Chrome}" ToolTip="Minimize">
+                <Path Data="M0,0 L10,0" Stroke="{StaticResource Text2}" StrokeThickness="1.2" Margin="0,6,0,0"/>
+              </Button>
+              <Button x:Name="BtnClose" Style="{StaticResource Chrome}" ToolTip="Close">
+                <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{StaticResource Text2}" StrokeThickness="1.2"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- ============ PLAY ============ -->
+        <Grid x:Name="PagePlay" Grid.Row="1" Margin="32,14,22,0">
+          <StackPanel>
+            <Border CornerRadius="15" BorderBrush="{StaticResource Line2}" BorderThickness="1" Height="158" Margin="0,0,10,0" ClipToBounds="True">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                  <GradientStop Color="#4D3A1466" Offset="0"/>
+                  <GradientStop Color="#801A0B2C" Offset="0.55"/>
+                  <GradientStop Color="#4D5A2414" Offset="1"/>
+                </LinearGradientBrush>
+              </Border.Background>
+              <Grid>
+                <!-- the sun of the mark, setting behind the card's right edge -->
+                <Canvas HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="330" Height="158" IsHitTestVisible="False" Opacity="0.42">
+                  <Ellipse Canvas.Left="150" Canvas.Top="30" Width="230" Height="230">
+                    <Ellipse.Fill>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FFD25A" Offset="0"/>
+                        <GradientStop Color="#FF7A45" Offset="0.3"/>
+                        <GradientStop Color="#FF2E93" Offset="0.62"/>
+                      </LinearGradientBrush>
+                    </Ellipse.Fill>
+                  </Ellipse>
+                  <Rectangle Canvas.Left="140" Canvas.Top="92" Width="250" Height="4" Fill="#1A0B2C"/>
+                  <Rectangle Canvas.Left="140" Canvas.Top="108" Width="250" Height="7" Fill="#1A0B2C"/>
+                  <Rectangle Canvas.Left="140" Canvas.Top="127" Width="250" Height="10" Fill="#1A0B2C"/>
+                  <Rectangle Canvas.Left="140" Canvas.Top="148" Width="250" Height="12" Fill="#1A0B2C"/>
+                </Canvas>
+                <Grid Margin="24,18,24,18">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="THIS PC"/>
+                    <TextBlock x:Name="HeroTitle" FontFamily="{StaticResource Sans}" FontSize="25" FontWeight="Bold" Foreground="{StaticResource Text1}" Margin="0,5,0,0" Text="Checking your PC" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="HeroSub" Style="{StaticResource Body}" FontSize="12.5" Margin="0,4,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text=""/>
+                    <StackPanel Orientation="Horizontal" Margin="0,13,0,0">
+                      <Border Style="{StaticResource Chip}" x:Name="ChipMesh">
+                        <StackPanel Orientation="Horizontal">
+                          <Ellipse x:Name="ChipMeshDot" Width="7" Height="7" Fill="{StaticResource Text3}" VerticalAlignment="Center"/>
+                          <TextBlock x:Name="ChipMeshText" Style="{StaticResource Value}" FontSize="11.5" Margin="7,0,0,0" Text="Mesh shaders"/>
+                        </StackPanel>
+                      </Border>
+                      <Border Style="{StaticResource Chip}"><TextBlock x:Name="ChipRam" Style="{StaticResource Value}" FontSize="11.5" Text="RAM"/></Border>
+                      <Border Style="{StaticResource Chip}"><TextBlock x:Name="HwPad" Style="{StaticResource Value}" FontSize="11.5" Text="Controller"/></Border>
+                    </StackPanel>
+                  </StackPanel>
+                  <Border Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="20,0,0,0" CornerRadius="13" Background="#B80E0816" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="18,9,18,11">
+                    <StackPanel>
+                      <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" HorizontalAlignment="Right" Text="LAST SESSION"/>
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,0">
+                        <TextBlock x:Name="LastFps" FontFamily="{StaticResource Sans}" FontSize="42" FontWeight="Bold" Foreground="{StaticResource Text1}" Text="--"/>
+                        <TextBlock FontFamily="{StaticResource Mono}" FontSize="11" Foreground="{StaticResource Text2}" VerticalAlignment="Bottom" Margin="7,0,0,11" Text="FPS"/>
+                      </StackPanel>
+                      <TextBlock x:Name="LastLine" Style="{StaticResource Caption}" Foreground="{StaticResource Text2}" HorizontalAlignment="Right" Text="no session yet"/>
+                      <TextBlock x:Name="LastWhen" Style="{StaticResource Caption}" HorizontalAlignment="Right" Margin="0,4,0,0" Text=""/>
+                    </StackPanel>
+                  </Border>
+                </Grid>
+              </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource Caption}" Margin="1,20,0,0" Text="MODE"/>
+            <UniformGrid x:Name="PresetGrid" Columns="3" Margin="0,10,0,0"/>
+
+            <Grid Margin="0,6,10,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="330"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Style="{StaticResource Caption}" Text="RENDER RESOLUTION"/>
+                <Border Style="{StaticResource SegFrame}" Margin="0,9,0,0" Height="42">
+                  <UniformGrid x:Name="ResSeg" Rows="1"/>
+                </Border>
+                <TextBlock x:Name="ResHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,7,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text=""/>
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource Caption}" Text="RENDER DISTANCE"/>
+                <Border Style="{StaticResource SegFrame}" Margin="0,9,0,0" Height="42">
+                  <UniformGrid x:Name="DistSeg" Rows="1"/>
+                </Border>
+                <TextBlock x:Name="DistHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,7,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text=""/>
+              </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,10,0" Padding="18,11">
+              <DockPanel>
+                <Button x:Name="RecoApply" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="34" VerticalAlignment="Center" Margin="16,0,0,0" Content="USE THESE"/>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" VerticalAlignment="Center" Text="SUGGESTED FOR THIS PC"/>
+                    <TextBlock x:Name="RecoTitle" FontFamily="{StaticResource Sans}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Text1}" Margin="12,0,0,0" Text=""/>
+                  </StackPanel>
+                  <TextBlock x:Name="RecoText" Style="{StaticResource Body}" FontSize="11.5" Margin="0,5,0,0" Text=""/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <!-- ============ GRAPHICS ============ -->
+        <ScrollViewer x:Name="PageGraphics" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="32,14,8,0">
+          <StackPanel Margin="0,0,22,24">
+            <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="WORLD"/>
+            <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0" Text="WORLD DETAIL"/>
+            <Border Style="{StaticResource SegFrame}" Margin="0,10,0,0">
+              <UniformGrid x:Name="MeshSeg" Rows="1"/>
+            </Border>
+            <TextBlock x:Name="MeshHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,8,0,0" Text=""/>
+            <StackPanel Width="250" HorizontalAlignment="Left" Margin="0,20,0,0">
+              <TextBlock Style="{StaticResource Caption}" Text="MESH SHADER EMULATION"/>
+              <Border Style="{StaticResource SegFrame}" Margin="0,10,0,0">
+                <UniformGrid x:Name="EmuSeg" Rows="1"/>
+              </Border>
+            </StackPanel>
+            <TextBlock x:Name="EmuHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,8,0,0" Text=""/>
+
+            <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Margin="0,26,0,0" Text="PICTURE"/>
+            <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0" Text="UPSCALER"/>
+            <Border Style="{StaticResource SegFrame}" Margin="0,10,0,0" Width="170" HorizontalAlignment="Left">
+              <UniformGrid x:Name="UpSeg" Rows="1"/>
+            </Border>
+            <TextBlock x:Name="UpHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,8,0,0" Text=""/>
+            <UniformGrid x:Name="ToggleGrid" Columns="4" Margin="0,22,-10,0"/>
+            <StackPanel x:Name="AdvStack" Margin="0,6,0,0"/>
+            <TextBlock Style="{StaticResource Caption}" Margin="1,18,0,0" TextWrapping="Wrap"
+                       Text="RENDER RESOLUTION AND RENDER DISTANCE ARE ON THE PLAY PAGE. F5 IN THE GAME OPENS ITS OWN MENU."/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ============ CONTROLLER ============ -->
+        <Grid x:Name="PageController" Grid.Row="1" Visibility="Collapsed" Margin="32,14,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="440"/>
+            <ColumnDefinition Width="18"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <Border Style="{StaticResource Card}" Padding="18,14,18,16">
+              <StackPanel>
+                <DockPanel>
+                  <TextBlock x:Name="PadLiveState" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" Text=""/>
+                  <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="LIVE VIEW"/>
+                </DockPanel>
+                <Canvas x:Name="PadCanvas" Width="400" Height="250" Margin="0,8,0,0">
+                  <!-- triggers and bumpers -->
+                  <Border Canvas.Left="74" Canvas.Top="8" Width="72" Height="13" CornerRadius="5" Background="{StaticResource Bg3}" BorderBrush="{StaticResource Line2}" BorderThickness="1"/>
+                  <Border x:Name="PadLT" Canvas.Left="74" Canvas.Top="8" Width="0" Height="13" CornerRadius="5" Background="{StaticResource Cobalt}"/>
+                  <Border Canvas.Left="254" Canvas.Top="8" Width="72" Height="13" CornerRadius="5" Background="{StaticResource Bg3}" BorderBrush="{StaticResource Line2}" BorderThickness="1"/>
+                  <Border x:Name="PadRT" Canvas.Left="254" Canvas.Top="8" Width="0" Height="13" CornerRadius="5" Background="{StaticResource Cobalt}"/>
+                  <Rectangle x:Name="PadLB" Style="{StaticResource PadPart}" Canvas.Left="66" Canvas.Top="27" Width="88" Height="13" RadiusX="6" RadiusY="6"/>
+                  <Rectangle x:Name="PadRB" Style="{StaticResource PadPart}" Canvas.Left="246" Canvas.Top="27" Width="88" Height="13" RadiusX="6" RadiusY="6"/>
+                  <!-- body -->
+                  <Path Fill="#CC191124" Stroke="{StaticResource Line2}" StrokeThickness="1.5">
+                    <Path.Data>
+                      <CombinedGeometry GeometryCombineMode="Union">
+                        <CombinedGeometry.Geometry1>
+                          <CombinedGeometry GeometryCombineMode="Union">
+                            <CombinedGeometry.Geometry1><RectangleGeometry Rect="50,46,300,128" RadiusX="60" RadiusY="60"/></CombinedGeometry.Geometry1>
+                            <CombinedGeometry.Geometry2><EllipseGeometry Center="108,170" RadiusX="56" RadiusY="72"/></CombinedGeometry.Geometry2>
+                          </CombinedGeometry>
+                        </CombinedGeometry.Geometry1>
+                        <CombinedGeometry.Geometry2><EllipseGeometry Center="292,170" RadiusX="56" RadiusY="72"/></CombinedGeometry.Geometry2>
+                      </CombinedGeometry>
+                    </Path.Data>
+                  </Path>
+                  <!-- left stick -->
+                  <Ellipse Canvas.Left="82" Canvas.Top="72" Width="56" Height="56" Fill="#66000000" Stroke="{StaticResource Line2}" StrokeThickness="1.2"/>
+                  <Ellipse x:Name="PadLS" Style="{StaticResource PadPart}" Canvas.Left="97" Canvas.Top="87" Width="26" Height="26">
+                    <Ellipse.RenderTransform><TranslateTransform X="0" Y="0"/></Ellipse.RenderTransform>
+                  </Ellipse>
+                  <!-- d-pad -->
+                  <Rectangle Canvas.Left="150" Canvas.Top="142" Width="16" Height="16" Fill="{StaticResource Bg3}"/>
+                  <Rectangle x:Name="PadUp" Style="{StaticResource PadPart}" Canvas.Left="150" Canvas.Top="123" Width="16" Height="20" RadiusX="3" RadiusY="3"/>
+                  <Rectangle x:Name="PadDown" Style="{StaticResource PadPart}" Canvas.Left="150" Canvas.Top="157" Width="16" Height="20" RadiusX="3" RadiusY="3"/>
+                  <Rectangle x:Name="PadLeft" Style="{StaticResource PadPart}" Canvas.Left="131" Canvas.Top="142" Width="20" Height="16" RadiusX="3" RadiusY="3"/>
+                  <Rectangle x:Name="PadRight" Style="{StaticResource PadPart}" Canvas.Left="165" Canvas.Top="142" Width="20" Height="16" RadiusX="3" RadiusY="3"/>
+                  <!-- right stick -->
+                  <Ellipse Canvas.Left="214" Canvas.Top="122" Width="56" Height="56" Fill="#66000000" Stroke="{StaticResource Line2}" StrokeThickness="1.2"/>
+                  <Ellipse x:Name="PadRS" Style="{StaticResource PadPart}" Canvas.Left="229" Canvas.Top="137" Width="26" Height="26">
+                    <Ellipse.RenderTransform><TranslateTransform X="0" Y="0"/></Ellipse.RenderTransform>
+                  </Ellipse>
+                  <!-- face buttons -->
+                  <Ellipse x:Name="PadY" Style="{StaticResource PadPart}" Canvas.Left="288" Canvas.Top="64" Width="24" Height="24"/>
+                  <Ellipse x:Name="PadA" Style="{StaticResource PadPart}" Canvas.Left="288" Canvas.Top="110" Width="24" Height="24"/>
+                  <Ellipse x:Name="PadX" Style="{StaticResource PadPart}" Canvas.Left="265" Canvas.Top="87" Width="24" Height="24"/>
+                  <Ellipse x:Name="PadB" Style="{StaticResource PadPart}" Canvas.Left="311" Canvas.Top="87" Width="24" Height="24"/>
+                  <TextBlock Canvas.Left="296" Canvas.Top="69" FontFamily="{StaticResource Mono}" FontSize="10" Foreground="{StaticResource Text2}" IsHitTestVisible="False" Text="Y"/>
+                  <TextBlock Canvas.Left="296" Canvas.Top="115" FontFamily="{StaticResource Mono}" FontSize="10" Foreground="{StaticResource Text2}" IsHitTestVisible="False" Text="A"/>
+                  <TextBlock Canvas.Left="273" Canvas.Top="92" FontFamily="{StaticResource Mono}" FontSize="10" Foreground="{StaticResource Text2}" IsHitTestVisible="False" Text="X"/>
+                  <TextBlock Canvas.Left="319" Canvas.Top="92" FontFamily="{StaticResource Mono}" FontSize="10" Foreground="{StaticResource Text2}" IsHitTestVisible="False" Text="B"/>
+                  <!-- view and menu -->
+                  <Ellipse x:Name="PadView" Style="{StaticResource PadPart}" Canvas.Left="176" Canvas.Top="92" Width="13" Height="13"/>
+                  <Ellipse x:Name="PadMenu" Style="{StaticResource PadPart}" Canvas.Left="211" Canvas.Top="92" Width="13" Height="13"/>
+                  <TextBlock Canvas.Left="48" Canvas.Top="7" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{StaticResource Text3}" Text="LT"/>
+                  <TextBlock Canvas.Left="334" Canvas.Top="7" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{StaticResource Text3}" Text="RT"/>
+                </Canvas>
+                <TextBlock x:Name="PadLiveText" Style="{StaticResource Body}" FontSize="11.5" Margin="0,6,0,0" Text=""/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="18,13">
+              <StackPanel>
+                <DockPanel>
+                  <Button x:Name="PadRefresh" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="28" Content="LOOK AGAIN"/>
+                  <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" VerticalAlignment="Center" Text="YOUR CONTROLLERS"/>
+                </DockPanel>
+                <StackPanel x:Name="PadList" Margin="0,8,0,0"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="PadStack" Margin="0,0,22,24"/>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ============ MEMORY ============ -->
+        <Grid x:Name="PageMemory" Grid.Row="1" Visibility="Collapsed" Margin="32,14,8,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,22,12" Padding="20,12,18,14">
+            <Grid>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="MemFree" FontFamily="{StaticResource Sans}" FontSize="36" FontWeight="Bold" Foreground="{StaticResource Text1}" Text="--"/>
+                  <TextBlock x:Name="MemOf" FontFamily="{StaticResource Mono}" FontSize="11" Foreground="{StaticResource Text3}" VerticalAlignment="Bottom" Margin="8,0,0,9" Text="GB FREE"/>
+                  <Border CornerRadius="6" Padding="9,3" Margin="14,0,0,9" VerticalAlignment="Bottom" Background="{StaticResource Bg3}">
+                    <TextBlock x:Name="MemPillText" FontFamily="{StaticResource Mono}" FontSize="10.5" Foreground="{StaticResource Text1}" Text=""/>
+                  </Border>
+                </StackPanel>
+                <Grid Width="520" Height="8" HorizontalAlignment="Left" Margin="1,4,0,0">
+                  <Border CornerRadius="4" Background="{StaticResource Bg3}"/>
+                  <Border x:Name="MemBarFill" CornerRadius="4" Background="{StaticResource Cobalt}" HorizontalAlignment="Left" Width="0"/>
+                </Grid>
+              </StackPanel>
+              <Button x:Name="MemRefresh" Style="{StaticResource Ghost}" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center" Content="LOOK AGAIN"/>
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="MemStack" Margin="0,0,22,24"/>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ============ SETUP ============ -->
+        <ScrollViewer x:Name="PageSetup" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="32,14,8,0">
+          <StackPanel Margin="0,0,22,24">
+            <Border Style="{StaticResource Card}">
+              <DockPanel>
+                <Border DockPanel.Dock="Left" Style="{StaticResource Badge}" Margin="0,0,15,0"><TextBlock FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{StaticResource Text1}" HorizontalAlignment="Center" VerticalAlignment="Center" Text="1"/></Border>
+                <Button x:Name="SetGameBtn" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="34" VerticalAlignment="Center" Margin="16,0,0,0" Content="CHOOSE"/>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource H2}" Text="Your game files"/>
+                    <Ellipse x:Name="SetGameDot" Width="8" Height="8" Fill="{StaticResource Text3}" VerticalAlignment="Center" Margin="10,1,0,0"/>
+                  </StackPanel>
+                  <TextBlock x:Name="SetGameText" Style="{StaticResource Body}" FontSize="12" Margin="0,5,0,0" Text=""/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+              <DockPanel>
+                <Border DockPanel.Dock="Left" Style="{StaticResource Badge}" Margin="0,0,15,0"><TextBlock FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{StaticResource Text1}" HorizontalAlignment="Center" VerticalAlignment="Center" Text="2"/></Border>
+                <Button x:Name="SetShaderBtn" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="34" VerticalAlignment="Center" Margin="16,0,0,0" Content="PREPARE NOW"/>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource H2}" Text="Shaders"/>
+                    <Ellipse x:Name="SetShaderDot" Width="8" Height="8" Fill="{StaticResource Text3}" VerticalAlignment="Center" Margin="10,1,0,0"/>
+                  </StackPanel>
+                  <TextBlock x:Name="SetShaderText" Style="{StaticResource Body}" FontSize="12" Margin="0,5,0,0" Text=""/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+              <DockPanel>
+                <Border DockPanel.Dock="Left" Style="{StaticResource Badge}" Margin="0,0,15,0"><TextBlock FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{StaticResource Text1}" HorizontalAlignment="Center" VerticalAlignment="Center" Text="3"/></Border>
+                <Button x:Name="SetPipeBtn" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="34" VerticalAlignment="Center" Margin="16,0,0,0" Content="BUILD EVERYTHING"/>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource H2}" Text="Pipelines"/>
+                    <Ellipse x:Name="SetPipeDot" Width="8" Height="8" Fill="{StaticResource Text3}" VerticalAlignment="Center" Margin="10,1,0,0"/>
+                  </StackPanel>
+                  <TextBlock x:Name="SetPipeText" Style="{StaticResource Body}" FontSize="12" Margin="0,5,0,0" Text=""/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="THIS PC"/>
+                  <Grid x:Name="HwGrid" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="78"/>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="25"/><RowDefinition Height="25"/><RowDefinition Height="25"/>
+                      <RowDefinition Height="25"/><RowDefinition Height="25"/><RowDefinition Height="25"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Style="{StaticResource RowLabel}" Text="GPU"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HwGpu" Style="{StaticResource Value}" VerticalAlignment="Center" Text="checking"/>
+                    <TextBlock Grid.Row="1" Style="{StaticResource RowLabel}" Text="VRAM"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HwVram" Style="{StaticResource Value}" VerticalAlignment="Center" Text=""/>
+                    <TextBlock Grid.Row="2" Style="{StaticResource RowLabel}" Text="CPU"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwCpu" Style="{StaticResource Value}" VerticalAlignment="Center" Text=""/>
+                    <TextBlock Grid.Row="3" Style="{StaticResource RowLabel}" Text="THREADS"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HwThreads" Style="{StaticResource Value}" VerticalAlignment="Center" Text=""/>
+                    <TextBlock Grid.Row="4" Style="{StaticResource RowLabel}" Text="RAM"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HwRam" Style="{StaticResource Value}" VerticalAlignment="Center" Text=""/>
+                    <TextBlock Grid.Row="5" Style="{StaticResource RowLabel}" Text="WINDOWS"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="HwOs" Style="{StaticResource Value}" VerticalAlignment="Center" Text=""/>
+                  </Grid>
+                  <TextBlock x:Name="MeshText" Style="{StaticResource Body}" FontSize="11.5" Margin="0,8,0,0" Text=""/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                  <StackPanel x:Name="EngineBox" Margin="0,0,0,16">
+                    <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="ENGINE"/>
+                    <Border Style="{StaticResource SegFrame}" Margin="0,10,0,0" Height="36">
+                      <UniformGrid x:Name="EngineSeg" Rows="1"/>
+                    </Border>
+                    <TextBlock x:Name="EngineHint" Style="{StaticResource Body}" FontSize="11.5" Margin="1,8,0,0" Text=""/>
+                  </StackPanel>
+                  <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="SHORTCUTS"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="SetShortcutBtn" Style="{StaticResource Ghost}" Height="32" Content="PUT ON DESKTOP" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnFolder" Style="{StaticResource Ghost}" Height="32" Content="OPEN FOLDER" Margin="0,0,8,0"/>
+                    <Button x:Name="SetWelcomeBtn" Style="{StaticResource Ghost}" Height="32" Content="FIRST RUN AGAIN"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ============ ADVANCED ============ -->
+        <Grid x:Name="PageAdvanced" Grid.Row="1" Visibility="Collapsed" Margin="32,14,8,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel Grid.Row="0" Margin="0,0,22,10">
+            <Button x:Name="GameReset" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="32" Content="RESET TO MODE"/>
+            <TextBlock x:Name="GameHint" Style="{StaticResource Body}" FontSize="12" VerticalAlignment="Center" Margin="0,0,16,0"
+                       Text="Every graphics setting the game has, by its own name. A mode fills them in; change any one here. Pink means you changed it."/>
+          </DockPanel>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,22,24">
+              <StackPanel x:Name="ExtraStack"/>
+              <StackPanel x:Name="GameStack"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- footer -->
+        <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+          <Grid Margin="32,0,32,0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="560">
+              <TextBlock x:Name="Summary" FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{StaticResource Text1}" Text="" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="Status" Style="{StaticResource Caption}" Foreground="{StaticResource Text2}" Margin="0,6,0,0" Text="Ready" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Button x:Name="BtnSave" Style="{StaticResource Ghost}" Height="50" Width="88" Content="SAVE" Margin="0,0,12,0"/>
+              <Button x:Name="BtnPlay" Style="{StaticResource Primary}" Width="212" Height="50">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M0,0 L11,7 L0,14 Z" Fill="#FFFFFF" VerticalAlignment="Center" Margin="0,1,11,0"/>
+                  <TextBlock x:Name="BtnPlayText" Text="PLAY" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- ============ Overlay: first run, and the loading screen ============ -->
+      <Grid x:Name="Overlay" Grid.ColumnSpan="2" Visibility="Collapsed">
+        <Border x:Name="OverlayDim" CornerRadius="15" Background="#E60A0610"/>
+
+        <Border x:Name="Welcome" Width="640" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="18" Background="{StaticResource Bg1}" BorderBrush="{StaticResource Line2}" BorderThickness="1" Padding="38,34,38,30" Visibility="Collapsed">
+          <Border.RenderTransform><TranslateTransform Y="0"/></Border.RenderTransform>
+          <Grid>
+            <StackPanel x:Name="WelStep1">
+              <Image x:Name="WelLogo" Width="76" Height="76" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <TextBlock FontFamily="{StaticResource Sans}" FontSize="27" FontWeight="Bold" Foreground="{StaticResource Text1}" Margin="0,18,0,0" Text="Welcome to AMRIATO"/>
+              <TextBlock Style="{StaticResource Body}" FontSize="13" Margin="0,8,0,0"
+                         Text="AMRIATO runs the game on graphics cards with or without mesh shaders. It ships with no game files: point it at your own copy."/>
+              <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Margin="0,24,0,0" Text="STEP 1 OF 2    WHERE IS YOUR GAME?"/>
+              <DockPanel Margin="0,10,0,0">
+                <Button x:Name="WelBrowse" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="38" Margin="10,0,0,0" Content="CHOOSE"/>
+                <Border CornerRadius="9" Background="{StaticResource Bg0}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="12,0" Height="38">
+                  <TextBlock x:Name="WelPath" FontFamily="{StaticResource Mono}" FontSize="11.5" Foreground="{StaticResource Text1}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Not chosen yet"/>
+                </Border>
+              </DockPanel>
+              <StackPanel Orientation="Horizontal" Margin="1,10,0,0">
+                <Ellipse x:Name="WelDot" Width="8" Height="8" Fill="{StaticResource Text3}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="WelFound" Style="{StaticResource Body}" FontSize="12" Margin="8,0,0,0" Text="Choose the game's exe inside your own copy."/>
+              </StackPanel>
+              <DockPanel Margin="0,28,0,0">
+                <Button x:Name="WelNext" DockPanel.Dock="Right" Style="{StaticResource Primary}" Width="160" Height="44" FontSize="14" Content="NEXT"/>
+                <Button x:Name="WelSkip" Style="{StaticResource Ghost}" Height="44" HorizontalAlignment="Left" Content="SKIP FOR NOW"/>
+              </DockPanel>
+            </StackPanel>
+            <StackPanel x:Name="WelStep2" Visibility="Collapsed">
+              <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text="STEP 2 OF 2    YOUR PC"/>
+              <TextBlock x:Name="WelPcTitle" FontFamily="{StaticResource Sans}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Text1}" Margin="0,10,0,0" Text="" TextWrapping="Wrap"/>
+              <TextBlock x:Name="WelPc" Style="{StaticResource Body}" FontSize="12.5" Margin="0,6,0,0" Text=""/>
+              <Border CornerRadius="12" Background="{StaticResource SoftSel}" BorderBrush="#4DFF5FA8" BorderThickness="1" Padding="16,13" Margin="0,18,0,0">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource Caption}" Foreground="{StaticResource Text1}" Text="WE SUGGEST"/>
+                  <TextBlock x:Name="WelRecoTitle" FontFamily="{StaticResource Sans}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Text1}" Margin="0,6,0,0" Text=""/>
+                  <TextBlock x:Name="WelRecoText" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" Text=""/>
+                </StackPanel>
+              </Border>
+              <TextBlock x:Name="WelFirst" Style="{StaticResource Body}" FontSize="12" Margin="0,14,0,0"
+                         Text="The first start prepares the game's shaders. That takes a few minutes, once, behind a loading screen. The first minutes of play are slower while the card learns each scene."/>
+              <DockPanel Margin="0,14,0,0">
+                <CheckBox x:Name="WelShortcut" DockPanel.Dock="Left" Style="{StaticResource Switch}" IsChecked="True" VerticalAlignment="Center"/>
+                <TextBlock Style="{StaticResource Body}" FontSize="12.5" Foreground="{StaticResource Text1}" VerticalAlignment="Center" Margin="12,0,0,0" Text="Put AMRIATO on my Desktop"/>
+              </DockPanel>
+              <DockPanel Margin="0,24,0,0">
+                <Button x:Name="WelDone" DockPanel.Dock="Right" Style="{StaticResource Primary}" Width="200" Height="44" FontSize="14" Content="USE THESE AND START"/>
+                <Button x:Name="WelKeep" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Height="44" Margin="0,0,10,0" Content="KEEP MINE" Visibility="Collapsed"/>
+                <Button x:Name="WelBack" Style="{StaticResource Ghost}" Height="44" HorizontalAlignment="Left" Content="BACK"/>
+              </DockPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border x:Name="Loading" Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="18" Background="{StaticResource Bg1}" BorderBrush="{StaticResource Line2}" BorderThickness="1" Padding="38,34,38,28" Visibility="Collapsed">
+          <Border.RenderTransform><TranslateTransform Y="0"/></Border.RenderTransform>
+          <StackPanel>
+            <DockPanel>
+              <Grid DockPanel.Dock="Left" Width="52" Height="52" Margin="0,0,18,0">
+                <Ellipse Stroke="{StaticResource Bg3}" StrokeThickness="4"/>
+                <Path x:Name="LoadSpin" Stroke="{StaticResource Cobalt}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M26,2 A24,24 0 0 1 50,26" RenderTransformOrigin="0.5,0.5" Width="52" Height="52">
+                  <Path.RenderTransform><RotateTransform Angle="0"/></Path.RenderTransform>
+                </Path>
+              </Grid>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="LoadStage" Style="{StaticResource Caption}" Foreground="{StaticResource CobaltHi}" Text=""/>
+                <TextBlock x:Name="LoadTitle" FontFamily="{StaticResource Sans}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Text1}" Margin="0,4,0,0" Text="Getting ready"/>
+              </StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="LoadDetail" Style="{StaticResource Body}" FontSize="12.5" Margin="0,18,0,0" MinHeight="36" Text=""/>
+            <Grid x:Name="LoadTrack" Height="8" Margin="0,14,0,0" ClipToBounds="True">
+              <Border CornerRadius="4" Background="{StaticResource Bg3}"/>
+              <Border x:Name="LoadFill" CornerRadius="4" Background="{StaticResource Cobalt}" HorizontalAlignment="Left" Width="0"/>
+              <Border x:Name="LoadRun" CornerRadius="4" Background="{StaticResource Cobalt}" HorizontalAlignment="Left" Width="130" Visibility="Collapsed">
+                <Border.RenderTransform><TranslateTransform X="-130"/></Border.RenderTransform>
+              </Border>
+            </Grid>
+            <DockPanel Margin="0,8,0,0">
+              <TextBlock x:Name="LoadPct" DockPanel.Dock="Right" Style="{StaticResource Caption}" Foreground="{StaticResource Text1}" Text=""/>
+              <TextBlock x:Name="LoadTip" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" Text=""/>
+            </DockPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+              <Button x:Name="LoadAlt" Style="{StaticResource Ghost}" Height="38" Margin="0,0,10,0" Content="" Visibility="Collapsed"/>
+              <Button x:Name="LoadSkip" Style="{StaticResource Ghost}" Height="38" Margin="0,0,10,0" Content="SKIP, START NOW" Visibility="Collapsed"/>
+              <Button x:Name="LoadCancel" Style="{StaticResource Ghost}" Height="38" Content="CANCEL"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

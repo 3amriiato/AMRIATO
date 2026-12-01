@@ -1,0 +1,1056 @@
+{
+ "schema": [
+  {
+   "off": 68,
+   "name": "ambientLightingQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 72,
+   "name": "anisotropicFiltering",
+   "kind": "uint",
+   "block": "graphics",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 76,
+   "name": "desiredFPS",
+   "kind": "uint",
+   "block": "graphics",
+   "s": 30,
+   "x": 30
+  },
+  {
+   "off": 80,
+   "name": "directionalShadowQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 2
+  },
+  {
+   "off": 84,
+   "name": "fsrQuality",
+   "kind": "uint",
+   "block": "graphics",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 88,
+   "name": "globalIlluminationQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 96,
+   "name": "hairQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 2
+  },
+  {
+   "off": 100,
+   "name": "lightingQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 104,
+   "name": "localShadowQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 108,
+   "name": "mirrorQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 112,
+   "name": "particleQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 116,
+   "name": "reflectionQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 120,
+   "name": "subsurfaceScatterQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 124,
+   "name": "taa",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 128,
+   "name": "tessellation",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 132,
+   "name": "textureQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 1,
+   "x": 2
+  },
+  {
+   "off": 136,
+   "name": "volumetricsQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 4,
+   "x": 4
+  },
+  {
+   "off": 140,
+   "name": "waterQuality",
+   "kind": "enum",
+   "block": "graphics",
+   "s": 4,
+   "x": 4
+  },
+  {
+   "off": 160,
+   "name": "asyncComputeEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 164,
+   "name": "alphaTransmission",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 168,
+   "name": "bvhQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 172,
+   "name": "damageModelsEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 176,
+   "name": "decalQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 180,
+   "name": "decorationResolutionShift",
+   "kind": "int",
+   "block": "advanced",
+   "s": 1,
+   "x": 0
+  },
+  {
+   "off": 184,
+   "name": "deepsurfaceQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 188,
+   "name": "directionalScreenSpaceShadowQuality",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.0,
+   "x": 0.0
+  },
+  {
+   "off": 192,
+   "name": "fsrSharpen",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.2,
+   "x": 0.2
+  },
+  {
+   "off": 196,
+   "name": "furDisplayQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 200,
+   "name": "grassLod",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.8,
+   "x": 1.0
+  },
+  {
+   "off": 204,
+   "name": "hairGpuMemoryBudget",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 208,
+   "name": "hairSimulationQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 212,
+   "name": "lodScale",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 216,
+   "name": "texLodScale_Global",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 220,
+   "name": "texLodScale_Mat_High",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.25,
+   "x": 0.25
+  },
+  {
+   "off": 224,
+   "name": "texLodScale_Mat_Med",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.5,
+   "x": 0.5
+  },
+  {
+   "off": 228,
+   "name": "texLodScale_Mat_Low",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 232,
+   "name": "texLodScale_Buildings",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 236,
+   "name": "texLodScale_Objects",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 240,
+   "name": "texLodScale_HD",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 244,
+   "name": "texLodScale_OrphanHD",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 248,
+   "name": "texLodScale_LOD",
+   "kind": "float",
+   "block": "advanced",
+   "s": 2.0,
+   "x": 2.0
+  },
+  {
+   "off": 252,
+   "name": "texLodScale_SLOD1",
+   "kind": "float",
+   "block": "advanced",
+   "s": 4.0,
+   "x": 4.0
+  },
+  {
+   "off": 256,
+   "name": "texLodScale_SLOD2",
+   "kind": "float",
+   "block": "advanced",
+   "s": 8.0,
+   "x": 8.0
+  },
+  {
+   "off": 260,
+   "name": "texLodScale_SLOD3",
+   "kind": "float",
+   "block": "advanced",
+   "s": 16.0,
+   "x": 16.0
+  },
+  {
+   "off": 264,
+   "name": "texLodScale_SLOD4",
+   "kind": "float",
+   "block": "advanced",
+   "s": 32.0,
+   "x": 32.0
+  },
+  {
+   "off": 268,
+   "name": "smallCullThreshold",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 272,
+   "name": "maxTexUpgradesPerFrame",
+   "kind": "int",
+   "block": "advanced",
+   "s": 5,
+   "x": 5
+  },
+  {
+   "off": 276,
+   "name": "textureStreamingQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 280,
+   "name": "lensFlaresScreenResDivExponent",
+   "kind": "int",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 284,
+   "name": "motionBlur",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 288,
+   "name": "motionBlurLimit",
+   "kind": "float",
+   "block": "advanced",
+   "s": 16.0,
+   "x": 16.0
+  },
+  {
+   "off": 292,
+   "name": "motionBlurScale",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 296,
+   "name": "particleLightingQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 300,
+   "name": "pedMaxTextureQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 3,
+   "x": 3
+  },
+  {
+   "off": 304,
+   "name": "pedPropMaxTextureQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 3,
+   "x": 3
+  },
+  {
+   "off": 308,
+   "name": "POMQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 312,
+   "name": "rtDirectionalShadows",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 316,
+   "name": "rtLocalShadows",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 320,
+   "name": "rtLODLightShadows",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 321,
+   "name": "rtDynamicShadows",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 324,
+   "name": "scalingMode",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 328,
+   "name": "scatteringVolumeQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 332,
+   "name": "shadowAlphaShadowQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 336,
+   "name": "shadowAlphaTintedShadows",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 340,
+   "name": "shadowGrassShadows",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 344,
+   "name": "shadowLongShadows",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 345,
+   "name": "shadowParticleShadows",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 348,
+   "name": "shadowSoftShadows",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 352,
+   "name": "sharpenEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 356,
+   "name": "sharpenIntensity",
+   "kind": "float",
+   "block": "advanced",
+   "s": 1.0,
+   "x": 1.0
+  },
+  {
+   "off": 360,
+   "name": "ssroSampleCount",
+   "kind": "int",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 364,
+   "name": "terrainQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 368,
+   "name": "terrainShadowQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 372,
+   "name": "transferQueuesEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 376,
+   "name": "treeQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 380,
+   "name": "treeTessellationEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 384,
+   "name": "imposterQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 388,
+   "name": "vehicleLodBias",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.0,
+   "x": 0.0
+  },
+  {
+   "off": 392,
+   "name": "vehicleMaxTextureQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 3
+  },
+  {
+   "off": 396,
+   "name": "vehicleHDCount",
+   "kind": "int",
+   "block": "advanced",
+   "s": 0,
+   "x": 2
+  },
+  {
+   "off": 400,
+   "name": "volumetricsLightingQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 404,
+   "name": "volumetricsRaymarchQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 408,
+   "name": "volumetricsRaymarchResolutionUnclamped",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 412,
+   "name": "waterLightingQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 2,
+   "x": 2
+  },
+  {
+   "off": 416,
+   "name": "waterReflectionResX",
+   "kind": "int",
+   "block": "advanced",
+   "s": 512,
+   "x": 512
+  },
+  {
+   "off": 420,
+   "name": "waterReflectionResY",
+   "kind": "int",
+   "block": "advanced",
+   "s": 256,
+   "x": 256
+  },
+  {
+   "off": 424,
+   "name": "waterReflectionSSR",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 428,
+   "name": "waterReflectionQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 432,
+   "name": "waterRefractionQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 1
+  },
+  {
+   "off": 436,
+   "name": "waterSimulationQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 2
+  },
+  {
+   "off": 440,
+   "name": "waterSurfaceWaveSimQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 1,
+   "x": 2
+  },
+  {
+   "off": 444,
+   "name": "waterTessellationQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 448,
+   "name": "weaponMaxTextureQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 452,
+   "name": "worldHeightShadowQuality",
+   "kind": "float",
+   "block": "advanced",
+   "s": 0.0,
+   "x": 0.0
+  },
+  {
+   "off": 456,
+   "name": "mapMSAA",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 457,
+   "name": "vrsEnabled",
+   "kind": "bool",
+   "block": "advanced",
+   "s": 0,
+   "x": 0
+  },
+  {
+   "off": 460,
+   "name": "timecycleQuality",
+   "kind": "enum",
+   "block": "advanced",
+   "s": 0,
+   "x": 1
+  },
+  {
+   "off": 464,
+   "name": "manualMipBias",
+   "kind": "float",
+   "block": "advanced",
+   "s": -1.5,
+   "x": 0.0
+  }
+ ],
+ "presets": [
+  {
+   "id": "amriato",
+   "name": "AMRIATO",
+   "tag": "START HERE",
+   "blurb": "720p. Ground, objects, cars and people drawn. No glow, no strand hair, no mirrors, no trails.",
+   "profile": "fast",
+   "sets": {
+    "ambientLightingQuality": 0,
+    "directionalShadowQuality": 0,
+    "globalIlluminationQuality": 0,
+    "hairQuality": 0,
+    "lightingQuality": 0,
+    "mirrorQuality": 0,
+    "particleQuality": 0,
+    "subsurfaceScatterQuality": 0,
+    "textureQuality": 0,
+    "alphaTransmission": 0,
+    "decalQuality": 0,
+    "deepsurfaceQuality": 0,
+    "furDisplayQuality": 0,
+    "pedMaxTextureQuality": 0,
+    "pedPropMaxTextureQuality": 0,
+    "POMQuality": 0,
+    "scatteringVolumeQuality": 0,
+    "shadowSoftShadows": 0,
+    "terrainShadowQuality": 0,
+    "vehicleMaxTextureQuality": 0,
+    "volumetricsRaymarchQuality": 0,
+    "waterLightingQuality": 0,
+    "waterReflectionQuality": 0,
+    "waterRefractionQuality": 0,
+    "waterSimulationQuality": 0,
+    "waterSurfaceWaveSimQuality": 0,
+    "lodScale": 0.7,
+    "grassLod": 0.1,
+    "motionBlur": 0,
+    "shadowParticleShadows": 0,
+    "manualMipBias": 0.0,
+    "decorationResolutionShift": 2,
+    "lensFlaresScreenResDivExponent": 3,
+    "maxTexUpgradesPerFrame": 2,
+    "waterReflectionResX": 256,
+    "waterReflectionResY": 128,
+    "ssroSampleCount": 0,
+    "waterReflectionSSR": 0,
+    "damageModelsEnabled": 0
+   },
+   "raw": "238:0,23c:0,240:0,244:0,280:0,284:0,298:0",
+   "launcher": {
+    "scale": 0.6667,
+    "meshGroups": "cars",
+    "textureMax": "512",
+    "shadows": false,
+    "distance": "0",
+    "frameGen": "0",
+    "upscaler": "native",
+    "fxGlow": false,
+    "fxMirrors": false,
+    "fxTrails": false,
+    "fxHair": false
+   },
+   "env": []
+  },
+  {
+   "id": "fastest",
+   "name": "Fastest",
+   "tag": "QUICKEST",
+   "blurb": "432p, small textures, the lightest world. Parts of the road and some clothes stay black.",
+   "profile": "fast",
+   "sets": {
+    "ambientLightingQuality": 0,
+    "directionalShadowQuality": 0,
+    "globalIlluminationQuality": 0,
+    "hairQuality": 0,
+    "lightingQuality": 0,
+    "mirrorQuality": 0,
+    "particleQuality": 0,
+    "subsurfaceScatterQuality": 0,
+    "textureQuality": 0,
+    "alphaTransmission": 0,
+    "decalQuality": 0,
+    "deepsurfaceQuality": 0,
+    "furDisplayQuality": 0,
+    "pedMaxTextureQuality": 0,
+    "pedPropMaxTextureQuality": 0,
+    "POMQuality": 0,
+    "scatteringVolumeQuality": 0,
+    "shadowSoftShadows": 0,
+    "terrainShadowQuality": 0,
+    "vehicleMaxTextureQuality": 0,
+    "volumetricsRaymarchQuality": 0,
+    "waterLightingQuality": 0,
+    "waterReflectionQuality": 0,
+    "waterRefractionQuality": 0,
+    "waterSimulationQuality": 0,
+    "waterSurfaceWaveSimQuality": 0,
+    "lodScale": 0.7,
+    "grassLod": 0.1,
+    "motionBlur": 0,
+    "shadowParticleShadows": 0,
+    "manualMipBias": 0.0,
+    "decorationResolutionShift": 2,
+    "lensFlaresScreenResDivExponent": 3,
+    "maxTexUpgradesPerFrame": 2,
+    "waterReflectionResX": 256,
+    "waterReflectionResY": 128,
+    "ssroSampleCount": 0,
+    "waterReflectionSSR": 0,
+    "damageModelsEnabled": 0
+   },
+   "raw": "238:0,23c:0,240:0,244:0,280:0,284:0,298:0",
+   "launcher": {
+    "scale": 0.4,
+    "meshGroups": "fast",
+    "textureMax": "512",
+    "shadows": false,
+    "distance": "0",
+    "frameGen": "2",
+    "upscaler": "native",
+    "fxGlow": false,
+    "fxMirrors": false,
+    "fxTrails": false,
+    "fxHair": false
+   },
+   "env": []
+  },
+  {
+   "id": "low",
+   "name": "Low",
+   "tag": "LIGHT",
+   "blurb": "Every setting of the game at its lowest. The whole world is still drawn.",
+   "profile": "fast",
+   "sets": {
+    "ambientLightingQuality": 0,
+    "directionalShadowQuality": 0,
+    "globalIlluminationQuality": 0,
+    "hairQuality": 0,
+    "lightingQuality": 0,
+    "mirrorQuality": 0,
+    "particleQuality": 0,
+    "subsurfaceScatterQuality": 0,
+    "textureQuality": 0,
+    "alphaTransmission": 0,
+    "decalQuality": 0,
+    "deepsurfaceQuality": 0,
+    "furDisplayQuality": 0,
+    "pedMaxTextureQuality": 0,
+    "pedPropMaxTextureQuality": 0,
+    "POMQuality": 0,
+    "scatteringVolumeQuality": 0,
+    "shadowSoftShadows": 0,
+    "terrainShadowQuality": 0,
+    "vehicleMaxTextureQuality": 0,
+    "volumetricsRaymarchQuality": 0,
+    "waterLightingQuality": 0,
+    "waterReflectionQuality": 0,
+    "waterRefractionQuality": 0,
+    "waterSimulationQuality": 0,
+    "waterSurfaceWaveSimQuality": 0,
+    "lodScale": 0.7,
+    "grassLod": 0.4,
+    "motionBlur": 0,
+    "shadowParticleShadows": 0,
+    "manualMipBias": 0.0
+   },
+   "raw": "238:0,23c:0,240:0,244:0,280:0,284:0,298:0",
+   "launcher": {
+    "meshGroups": "all",
+    "distance": "0",
+    "fxGlow": true,
+    "fxMirrors": true,
+    "fxTrails": true,
+    "fxHair": true
+   }
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "tag": "BALANCED",
+   "blurb": "High and Ultra pulled down to Medium.",
+   "profile": "fast",
+   "sets": {
+    "mirrorQuality": 1,
+    "taa": 1,
+    "alphaTransmission": 1,
+    "decalQuality": 1,
+    "deepsurfaceQuality": 1,
+    "pedMaxTextureQuality": 1,
+    "pedPropMaxTextureQuality": 1,
+    "shadowSoftShadows": 1,
+    "waterLightingQuality": 1,
+    "lodScale": 0.85,
+    "grassLod": 0.6,
+    "manualMipBias": 0.0
+   },
+   "raw": "",
+   "launcher": {
+    "meshGroups": "all",
+    "distance": "0",
+    "fxGlow": true,
+    "fxMirrors": true,
+    "fxTrails": true,
+    "fxHair": true
+   }
+  },
+  {
+   "id": "series_s",
+   "name": "Xbox Series S",
+   "tag": "CONSOLE",
+   "blurb": "What the console build ships with.",
+   "profile": "fast",
+   "sets": {},
+   "raw": "",
+   "launcher": {
+    "meshGroups": "all",
+    "distance": "0",
+    "fxGlow": true,
+    "fxMirrors": true,
+    "fxTrails": true,
+    "fxHair": true
+   }
+  },
+  {
+   "id": "series_x",
+   "name": "Xbox Series X",
+   "tag": "HEAVY",
+   "blurb": "The console's top profile. Heavy.",
+   "profile": "fast",
+   "sets": {
+    "directionalShadowQuality": 2,
+    "hairQuality": 2,
+    "localShadowQuality": 2,
+    "tessellation": 2,
+    "textureQuality": 2,
+    "bvhQuality": 2,
+    "decorationResolutionShift": 0,
+    "grassLod": 1.0,
+    "hairGpuMemoryBudget": 2,
+    "hairSimulationQuality": 2,
+    "textureStreamingQuality": 1,
+    "particleLightingQuality": 2,
+    "shadowAlphaShadowQuality": 1,
+    "shadowAlphaTintedShadows": 1,
+    "shadowGrassShadows": 1,
+    "terrainQuality": 1,
+    "treeQuality": 1,
+    "imposterQuality": 1,
+    "vehicleMaxTextureQuality": 3,
+    "vehicleHDCount": 2,
+    "volumetricsLightingQuality": 1,
+    "waterSimulationQuality": 2,
+    "waterSurfaceWaveSimQuality": 2,
+    "weaponMaxTextureQuality": 1,
+    "timecycleQuality": 1,
+    "manualMipBias": 0.0
+   },
+   "raw": "",
+   "launcher": {
+    "meshGroups": "all",
+    "distance": "0",
+    "fxGlow": true,
+    "fxMirrors": true,
+    "fxTrails": true,
+    "fxHair": true
+   }
+  }
+ ]
+}
