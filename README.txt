@@ -25,7 +25,8 @@ with other hardware can try it and say what happens.
 
 WHAT YOU NEED
 
-  - Windows 11, or Windows 10 version 22H2, 64-bit
+  - Windows 11, 64-bit. Windows 10 stops at the start (its Direct3D 12 lacks Shader Model 6.6). For
+    Windows 10 with a card that HAS mesh shaders there is a separate test build: see WINDOWS 10 below
   - your own copy of the title. The render size setting knows version 1.0.2.1 only; another version still
     starts, at its own render size
   - a DirectX 12 graphics card with feature level 12_1, Shader Model 6.6 and resource binding tier 3.
@@ -58,9 +59,23 @@ KNOWN PROBLEMS
   - With 16 GB of RAM the game can stand still for seconds when the city loads, and again later.
   - On the FAST world detail parts of the road and some clothes stay black: they are left out on purpose.
   - Every start builds up to 3,000 pipelines first (a few minutes) until all of them are built.
-  - It has never been started on a second PC. If it does not start on yours, the log is
-    foxhound-fg-run.log in this folder.
+  - Reports from other PCs so far: a GTX 1060 6 GB laptop got into the world with parts missing; a
+    GTX 1660 Super on Windows 10 stopped at the start (see WINDOWS 10). If it does not start on yours,
+    send foxhound-fg-run.log from this folder with your card, RAM and Windows version.
+  - Cards WITH mesh shaders (RTX, GTX 16 series, RX 6000 and newer) do not need the mesh shader patch:
+    the launcher turns it off by renaming d3d12.dll to d3d12.dll.off. That is on purpose.
 
+
+WINDOWS 10 (TEST BUILD, UNTESTED)
+
+  windows10-test-build holds an engine that brings Microsoft's newer Direct3D 12 (D3D12Core.dll from the
+  DirectX 12 Agility SDK, Microsoft's licence beside it) so the game's shaders can run on Windows 10.
+  - Only for cards WITH mesh shaders. On cards without them (GTX 10 series and older) the mesh shader
+    patch does not work with the newer Direct3D 12: on the test PC (GTX 1070, Windows 11) the game
+    stopped after 40 seconds with "a host command list did not close".
+  - It has not been run on Windows 10 by us. You would be the first: send the log either way.
+  - To use it: copy victory-foxhound-fg.exe and the D3D12 folder from windows10-test-build over the ones
+    in this folder (keep a copy of the old exe). The first start rebuilds the pipeline cache.
 
 WHAT AMRIATO CHANGES ON YOUR PC
 
